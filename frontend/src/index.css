@@ -1,0 +1,147 @@
+:root {
+  /* Old-money palette: ivory, parchment, ink, brass */
+  --bg: #f6f1e7;          /* warm ivory */
+  --surface: #fbf8f1;     /* parchment */
+  --surface-2: #efe7d6;   /* aged paper */
+  --ink: #1f1b16;         /* near-black ink */
+  --ink-soft: #5b5347;    /* muted ink */
+  --line: #d9cdb4;        /* faint hairline */
+  --brass: #8a6a3b;       /* aged brass accent */
+  --brass-deep: #6b4f29;
+  --olive: #6b6b3a;
+  --burgundy: #6e2a2a;
+}
+
+html, body, #root {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: "Cormorant Garamond", "Garamond", serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* Subtle paper texture */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(138,106,59,0.06), transparent 60%),
+    radial-gradient(900px 500px at 110% 110%, rgba(110,42,42,0.04), transparent 60%);
+  z-index: 0;
+}
+
+/* NextUI surface refinements */
+.nextui-c-PJLV,
+[data-slot="base"].border,
+.border-default-200 { border-color: var(--line) !important; }
+
+/* Cards: parchment with hairline + soft shadow */
+[data-slot="base"].shadow-medium,
+.shadow-medium {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.02), 0 10px 30px -20px rgba(31,27,22,0.25) !important;
+  border-radius: 6px !important;
+}
+
+/* Buttons — restrained, brass primary */
+button[data-slot="base"] {
+  border-radius: 4px !important;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  transition: all 200ms ease;
+}
+button[data-color="primary"],
+button.bg-primary {
+  background: var(--ink) !important;
+  color: var(--surface) !important;
+  border: 1px solid var(--ink) !important;
+}
+button[data-color="primary"]:hover {
+  background: var(--brass-deep) !important;
+  border-color: var(--brass-deep) !important;
+}
+button[data-color="danger"] {
+  background: transparent !important;
+  color: var(--burgundy) !important;
+  border: 1px solid var(--burgundy) !important;
+}
+button[data-color="danger"]:hover {
+  background: var(--burgundy) !important;
+  color: var(--surface) !important;
+}
+
+/* Inputs — flat, hairline underline feel */
+[data-slot="input-wrapper"] {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+[data-slot="input-wrapper"][data-focus="true"] {
+  border-color: var(--brass) !important;
+}
+[data-slot="label"] {
+  color: var(--ink-soft) !important;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Tables */
+th, [data-slot="th"] {
+  font-family: "Inter", sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: var(--ink-soft) !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+td, [data-slot="td"] {
+  border-bottom: 1px solid var(--line) !important;
+}
+
+/* Progress bar — brass */
+[data-slot="indicator"] {
+  background: linear-gradient(90deg, var(--brass), var(--brass-deep)) !important;
+}
+[data-slot="track"] {
+  background: var(--surface-2) !important;
+}
+
+/* Chips */
+[data-slot="base"][role="button"].cursor-pointer,
+.nextui-chip {
+  border-radius: 2px !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+}
+
+/* Checkbox accent */
+[data-slot="wrapper"][data-selected="true"] {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--surface-2); border-radius: 10px; }

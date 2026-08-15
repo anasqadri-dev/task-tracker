@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--bg);
+  position: relative;
+  z-index: 1;
+}
+
+/* Center content in an elegant column with generous margins */
+#root > div {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+/* Page titles get the serif treatment automatically via h1/h2 */
+h1 { font-size: 2.75rem; line-height: 1.1; margin-bottom: 2rem; }
+h2 { font-size: 2rem; line-height: 1.15; }
+h3 { font-size: 1.35rem; }
+
+/* Hairline divider option */
+.luxury-rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2rem 0;
+}
